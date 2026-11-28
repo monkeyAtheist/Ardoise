@@ -1,0 +1,645 @@
+{
+  "format": "ardoise-module",
+  "version": 1,
+  "id": "physique-electricite",
+  "title": "Circuits électriques et loi d'Ohm",
+  "subject": "Physique-chimie",
+  "level": "Seconde",
+  "description": "Tension, intensité, loi d'Ohm, circuits en série et en dérivation, puissance et énergie.",
+  "icon": "Ω",
+  "color": "orange",
+  "lang": "fr",
+  "author": "Ardoise",
+  "course": [
+    {
+      "id": "s1",
+      "title": "Tension et intensité",
+      "content": "Dans un circuit électrique, deux grandeurs décrivent ce qui se passe : l'intensité du courant et la tension.\n\n> [!definition] Intensité\n> L'**intensité** $I$ mesure le débit de charges électriques dans un fil. Elle s'exprime en **ampères** (A) et se mesure avec un **ampèremètre**, branché **en série**.\n\n> [!definition] Tension\n> La **tension** $U$ entre deux points mesure la différence d'état électrique entre ces points. Elle s'exprime en **volts** (V) et se mesure avec un **voltmètre**, branché **en dérivation**.\n\nUne image aide à s'y retrouver : le courant ressemble à de l'eau qui circule dans un tuyau (un débit), et la tension à la différence de hauteur qui la fait couler.\n\n| Grandeur | Symbole | Unité | Appareil | Branchement |\n|---|---|---|---|---|\n| Intensité | $I$ | ampère (A) | ampèremètre | en série |\n| Tension | $U$ | volt (V) | voltmètre | en dérivation |\n| Résistance | $R$ | ohm ($\\Omega$) | ohmmètre | composant seul, hors circuit |\n\n> [!attention] Conversions\n> $1 \\text{ mA} = 0,001 \\text{ A}$ et $1 \\text{ k}\\Omega = 1000\\ \\Omega$. Dans les formules, on utilise toujours les ampères, les volts et les ohms.\n\n## Ordres de grandeur\n\n- Pile ronde : $1,5$ V. Batterie de voiture : $12$ V. Prise du secteur en France : $230$ V.\n- Diode électroluminescente (DEL) : environ $20$ mA. Bouilloire : environ $9$ A."
+    },
+    {
+      "id": "s2",
+      "title": "La loi d'Ohm",
+      "content": "Un **conducteur ohmique**, ou résistor, s'oppose au passage du courant. Sa **résistance** $R$ s'exprime en ohms ($\\Omega$).\n\n> [!theoreme] Loi d'Ohm\n> La tension aux bornes d'un conducteur ohmique est proportionnelle à l'intensité du courant qui le traverse :\n> $$U = R \\times I$$\n> avec $U$ en volts, $R$ en ohms et $I$ en ampères.\n\nOn en déduit $I = \\dfrac{U}{R}$ et $R = \\dfrac{U}{I}$.\n\nLa **caractéristique** d'un conducteur ohmique, c'est-à-dire le graphique de $U$ en fonction de $I$, est une droite qui passe par l'origine. Plus la résistance est grande, plus la droite est pentue.\n\n```graph\nU1(x) = 100*x\nU2(x) = 220*x\nx : 0 .. 0.06\ny : 0 .. 12\nxlabel : Intensité I (A)\nylabel : Tension U (V)\ntitre : Caractéristiques de deux résistors, de 100 Ω et de 220 Ω\n```\n\n> [!exemple]\n> Un résistor de $220\\ \\Omega$ est traversé par un courant de $50$ mA, soit $0,050$ A.\n> $$U = R \\times I = 220 \\times 0,050 = 11 \\text{ V}$$\n\n> [!methode] Appliquer la loi d'Ohm\n> 1. Repérer les deux grandeurs connues parmi $U$, $R$ et $I$.\n> 2. Convertir : les milliampères en ampères, les kilo-ohms en ohms.\n> 3. Choisir la bonne forme : $U = R \\times I$, $I = \\dfrac{U}{R}$ ou $R = \\dfrac{U}{I}$.\n> 4. Calculer, puis écrire le résultat avec son unité."
+    },
+    {
+      "id": "s3",
+      "title": "Circuits en série et en dérivation",
+      "content": "## En série\n\n![Un générateur et deux résistors branchés en série](asset:circuit-serie)\n\nLes dipôles sont placés à la suite les uns des autres : le circuit ne forme qu'une seule boucle.\n\n> [!propriete] Lois du circuit en série\n> - **Unicité de l'intensité** : l'intensité est la même en tout point du circuit.\n> - **Additivité des tensions** : la tension aux bornes du générateur est la somme des tensions aux bornes des autres dipôles, $U_G = U_1 + U_2$.\n\nDeux résistors en série se comportent comme un seul, de résistance $R = R_1 + R_2$.\n\n> [!exemple]\n> Deux résistors $R_1 = 100\\ \\Omega$ et $R_2 = 150\\ \\Omega$ sont en série aux bornes d'un générateur de $5$ V.\n> La résistance totale vaut $250\\ \\Omega$, donc $I = \\dfrac{5}{250} = 0,02$ A.\n> Les tensions valent $U_1 = 100 \\times 0,02 = 2$ V et $U_2 = 150 \\times 0,02 = 3$ V. On retrouve bien $2 + 3 = 5$ V.\n\n## En dérivation\n\n![Un générateur et deux résistors branchés en dérivation](asset:circuit-derivation)\n\nLe circuit comporte plusieurs branches, reliées en des points appelés **nœuds**.\n\n> [!propriete] Lois du circuit en dérivation\n> - **Unicité de la tension** : des dipôles branchés en dérivation ont la même tension à leurs bornes.\n> - **Loi des nœuds** : l'intensité dans la branche principale est la somme des intensités dans les branches dérivées, $I = I_1 + I_2$.\n\n> [!astuce]\n> À la maison, les appareils sont branchés en dérivation : chacun reçoit $230$ V, et l'on peut en éteindre un sans éteindre les autres."
+    },
+    {
+      "id": "s4",
+      "title": "Puissance et énergie",
+      "content": "> [!definition] Puissance électrique\n> La **puissance** reçue par un dipôle est le produit de la tension à ses bornes par l'intensité qui le traverse :\n> $$P = U \\times I$$\n> avec $P$ en watts (W), $U$ en volts et $I$ en ampères.\n\n> [!definition] Énergie électrique\n> L'**énergie** consommée pendant une durée $t$ vaut :\n> $$E = P \\times t$$\n> Elle s'exprime en joules (J) si $P$ est en watts et $t$ en secondes, ou en **kilowattheures** (kWh) si $P$ est en kilowatts et $t$ en heures.\n\nUn kilowattheure vaut $3\\,600\\,000$ J. C'est l'unité qui figure sur les factures d'électricité.\n\n> [!formule] Effet Joule\n> Un conducteur ohmique transforme l'énergie électrique en chaleur. En combinant $P = U \\times I$ et $U = R \\times I$ :\n> $$P = R \\times I^2$$\n\n> [!exemple]\n> Une bouilloire de $2000$ W fonctionne pendant $3$ minutes, soit $180$ s.\n> $E = 2000 \\times 180 = 360\\,000$ J. En kilowattheures : $2 \\text{ kW} \\times 0,05 \\text{ h} = 0,1$ kWh.\n\n> [!attention] Sécurité\n> Si l'intensité dépasse ce que les fils supportent, ils chauffent. Un **fusible** ou un **disjoncteur** ouvre alors le circuit pour éviter un incendie."
+    }
+  ],
+  "cards": [
+    {
+      "id": "c1",
+      "front": "Loi d'Ohm",
+      "back": "$U = R \\times I$",
+      "note": "$U$ en volts, $R$ en ohms, $I$ en ampères.",
+      "accept": [
+        "U=RI",
+        "U=R*I",
+        "U = R x I"
+      ],
+      "topic": "Loi d'Ohm"
+    },
+    {
+      "id": "c2",
+      "front": "Unité de la tension électrique",
+      "back": "le volt (V)",
+      "accept": [
+        "volt",
+        "le volt",
+        "volts",
+        "V"
+      ],
+      "topic": "Grandeurs"
+    },
+    {
+      "id": "c3",
+      "front": "Unité de l'intensité du courant",
+      "back": "l'ampère (A)",
+      "accept": [
+        "ampère",
+        "l'ampère",
+        "ampères",
+        "A"
+      ],
+      "topic": "Grandeurs"
+    },
+    {
+      "id": "c4",
+      "front": "Unité de la résistance",
+      "back": "l'ohm ($\\Omega$)",
+      "accept": [
+        "ohm",
+        "l'ohm",
+        "ohms",
+        "Ω"
+      ],
+      "topic": "Grandeurs"
+    },
+    {
+      "id": "c5",
+      "front": "Appareil qui mesure une tension",
+      "back": "le voltmètre",
+      "accept": [
+        "voltmètre",
+        "un voltmètre"
+      ],
+      "topic": "Mesures"
+    },
+    {
+      "id": "c6",
+      "front": "Appareil qui mesure une intensité",
+      "back": "l'ampèremètre",
+      "accept": [
+        "ampèremètre",
+        "un ampèremètre"
+      ],
+      "topic": "Mesures"
+    },
+    {
+      "id": "c7",
+      "front": "Comment branche-t-on un voltmètre ?",
+      "back": "en dérivation",
+      "note": "Il se place aux bornes du dipôle étudié.",
+      "accept": [
+        "dérivation",
+        "en parallèle"
+      ],
+      "topic": "Mesures"
+    },
+    {
+      "id": "c8",
+      "front": "Comment branche-t-on un ampèremètre ?",
+      "back": "en série",
+      "note": "Le courant à mesurer doit le traverser.",
+      "accept": [
+        "série"
+      ],
+      "topic": "Mesures"
+    },
+    {
+      "id": "c9",
+      "front": "Loi des nœuds",
+      "back": "$I = I_1 + I_2$",
+      "note": "L'intensité dans la branche principale est la somme des intensités dans les branches dérivées.",
+      "accept": [
+        "I=I1+I2"
+      ],
+      "topic": "Circuits"
+    },
+    {
+      "id": "c10",
+      "front": "Additivité des tensions dans un circuit en série",
+      "back": "$U_G = U_1 + U_2$",
+      "accept": [
+        "UG=U1+U2",
+        "U=U1+U2"
+      ],
+      "topic": "Circuits"
+    },
+    {
+      "id": "c11",
+      "front": "Résistance équivalente à $R_1$ et $R_2$ branchés en série",
+      "back": "$R_1 + R_2$",
+      "accept": [
+        "R1+R2"
+      ],
+      "topic": "Circuits"
+    },
+    {
+      "id": "c12",
+      "front": "Puissance électrique reçue par un dipôle",
+      "back": "$P = U \\times I$",
+      "accept": [
+        "P=UI",
+        "P=U*I"
+      ],
+      "topic": "Puissance et énergie"
+    },
+    {
+      "id": "c13",
+      "front": "Énergie électrique consommée pendant une durée $t$",
+      "back": "$E = P \\times t$",
+      "accept": [
+        "E=Pt",
+        "E=P*t"
+      ],
+      "topic": "Puissance et énergie"
+    },
+    {
+      "id": "c14",
+      "front": "Unité de la puissance",
+      "back": "le watt (W)",
+      "accept": [
+        "watt",
+        "le watt",
+        "watts",
+        "W"
+      ],
+      "topic": "Puissance et énergie"
+    },
+    {
+      "id": "c15",
+      "front": "Conversion : $1$ mA en ampères",
+      "back": "$0,001$ A",
+      "accept": [
+        "0,001",
+        "0.001",
+        "0,001 A",
+        "0.001 A",
+        "1e-3",
+        "10^-3"
+      ],
+      "topic": "Grandeurs"
+    },
+    {
+      "id": "c16",
+      "front": "Puissance dissipée par effet Joule dans un résistor",
+      "back": "$P = R \\times I^2$",
+      "accept": [
+        "P=RI^2",
+        "P=R*I^2",
+        "P=RI²"
+      ],
+      "topic": "Puissance et énergie"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "question": "Quelle grandeur mesure-t-on avec un voltmètre ?",
+      "explanation": "Le voltmètre mesure la tension, en volts. Il se branche en dérivation.",
+      "topic": "Grandeurs",
+      "difficulty": 1,
+      "points": 1,
+      "section": "s1",
+      "choices": [
+        {
+          "text": "La tension",
+          "correct": true
+        },
+        {
+          "text": "L'intensité",
+          "correct": false,
+          "feedback": "L'intensité se mesure avec un ampèremètre."
+        },
+        {
+          "text": "La résistance",
+          "correct": false
+        },
+        {
+          "text": "La puissance",
+          "correct": false
+        }
+      ],
+      "multiple": false
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "question": "Lequel de ces schémas montre deux résistors branchés en dérivation ?",
+      "explanation": "En dérivation, le circuit comporte plusieurs branches reliées par des nœuds. Chaque résistor est sur sa propre branche.",
+      "topic": "Circuits",
+      "difficulty": 1,
+      "points": 1,
+      "section": "s3",
+      "choices": [
+        {
+          "text": "",
+          "correct": true,
+          "image": {
+            "src": "asset:circuit-derivation",
+            "alt": "Un générateur et deux résistors placés sur deux branches distinctes"
+          }
+        },
+        {
+          "text": "",
+          "correct": false,
+          "image": {
+            "src": "asset:circuit-serie",
+            "alt": "Un générateur et deux résistors placés à la suite sur une seule boucle"
+          },
+          "feedback": "Une seule boucle : c'est un circuit en série."
+        },
+        {
+          "text": "",
+          "correct": false,
+          "image": {
+            "src": "asset:circuit-simple",
+            "alt": "Un générateur et un seul résistor"
+          }
+        }
+      ],
+      "multiple": false
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "question": "Dans ce circuit, comment sont branchés les résistors $R_1$ et $R_2$ ?",
+      "image": {
+        "src": "asset:circuit-serie",
+        "alt": "Un générateur G et deux résistors R1 et R2 sur une même boucle"
+      },
+      "explanation": "Le circuit ne forme qu'une seule boucle : le même courant traverse les deux résistors, ils sont en série.",
+      "topic": "Circuits",
+      "difficulty": 1,
+      "points": 1,
+      "section": "s3",
+      "choices": [
+        {
+          "text": "En série",
+          "correct": true
+        },
+        {
+          "text": "En dérivation",
+          "correct": false
+        },
+        {
+          "text": "En court-circuit",
+          "correct": false
+        }
+      ],
+      "multiple": false
+    },
+    {
+      "id": "q4",
+      "type": "true_false",
+      "question": "Un ampèremètre se branche en dérivation aux bornes du dipôle étudié.",
+      "explanation": "L'ampèremètre se branche en série, pour être traversé par le courant à mesurer. C'est le voltmètre qui se branche en dérivation.",
+      "topic": "Grandeurs",
+      "difficulty": 1,
+      "points": 1,
+      "section": "s1",
+      "answer": false
+    },
+    {
+      "id": "q5",
+      "type": "true_false",
+      "question": "Dans un circuit en série, l'intensité du courant est la même en tout point.",
+      "explanation": "C'est la loi d'unicité de l'intensité dans un circuit en série.",
+      "topic": "Circuits",
+      "difficulty": 1,
+      "points": 1,
+      "section": "s3",
+      "answer": true
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "question": "Un résistor de $220\\ \\Omega$ est traversé par un courant de $0,050$ A. Calculer la tension à ses bornes.",
+      "explanation": "$U = R \\times I = 220 \\times 0,050 = 11$ V.",
+      "topic": "Loi d'Ohm",
+      "difficulty": 1,
+      "points": 1,
+      "section": "s2",
+      "answer": 11,
+      "tolerance": 0.05,
+      "unit": "V"
+    },
+    {
+      "id": "q7",
+      "type": "numeric",
+      "question": "Un résistor de $[[R]]\\ \\Omega$ est traversé par un courant de $[[I]]$ mA. Calculer la tension à ses bornes.",
+      "explanation": "$I = [[I]] \\text{ mA} = [[=I/1000]] \\text{ A}$, donc $U = R \\times I = [[R]] \\times [[=I/1000]] = [[=R*I/1000]]$ V.",
+      "hint": "Convertissez d'abord l'intensité en ampères.",
+      "topic": "Loi d'Ohm",
+      "difficulty": 2,
+      "points": 1,
+      "section": "s2",
+      "answer": "R * I / 1000",
+      "variables": {
+        "R": {
+          "values": [
+            100,
+            220,
+            330,
+            470
+          ]
+        },
+        "I": {
+          "min": 10,
+          "max": 50,
+          "step": 5
+        }
+      },
+      "tolerancePercent": 1,
+      "unit": "V"
+    },
+    {
+      "id": "q8",
+      "type": "numeric",
+      "question": "Une lampe fonctionne sous $6$ V et est traversée par un courant de $0,3$ A. Quelle est sa résistance dans ces conditions ?",
+      "explanation": "$R = \\dfrac{U}{I} = \\dfrac{6}{0,3} = 20\\ \\Omega$.",
+      "topic": "Loi d'Ohm",
+      "difficulty": 2,
+      "points": 1,
+      "section": "s2",
+      "answer": 20,
+      "tolerance": 0.1,
+      "unit": "Ω"
+    },
+    {
+      "id": "q9",
+      "type": "numeric",
+      "question": "Quelle intensité traverse un résistor de $1\\ \\text{k}\\Omega$ soumis à une tension de $5$ V ? Donner le résultat en milliampères.",
+      "explanation": "$I = \\dfrac{U}{R} = \\dfrac{5}{1000} = 0,005$ A, soit $5$ mA.",
+      "hint": "$1\\ \\text{k}\\Omega = 1000\\ \\Omega$.",
+      "topic": "Loi d'Ohm",
+      "difficulty": 2,
+      "points": 1,
+      "section": "s2",
+      "answer": 5,
+      "tolerance": 0.05,
+      "unit": "mA"
+    },
+    {
+      "id": "q10",
+      "type": "numeric",
+      "question": "Deux résistors $R_1 = 100\\ \\Omega$ et $R_2 = 150\\ \\Omega$ sont branchés en série aux bornes d'un générateur de $5$ V. Quelle est l'intensité du courant, en milliampères ?",
+      "explanation": "En série, les résistances s'ajoutent : $R = 250\\ \\Omega$. Donc $I = \\dfrac{5}{250} = 0,02$ A, soit $20$ mA.",
+      "topic": "Circuits",
+      "difficulty": 2,
+      "points": 1,
+      "section": "s3",
+      "answer": 20,
+      "tolerance": 0.2,
+      "unit": "mA"
+    },
+    {
+      "id": "q11",
+      "type": "numeric",
+      "question": "À un nœud, le courant principal vaut $0,5$ A. L'une des deux branches dérivées est parcourue par $0,2$ A. Quelle est l'intensité dans l'autre branche ?",
+      "explanation": "Loi des nœuds : $I = I_1 + I_2$, donc $I_2 = 0,5 - 0,2 = 0,3$ A.",
+      "topic": "Circuits",
+      "difficulty": 2,
+      "points": 1,
+      "section": "s3",
+      "answer": 0.3,
+      "tolerance": 0.005,
+      "unit": "A"
+    },
+    {
+      "id": "q12",
+      "type": "numeric",
+      "question": "Un appareil de $[[P]]$ W fonctionne pendant $[[t]]$ minutes. Quelle énergie consomme-t-il, en kilowattheures ?",
+      "explanation": "$E = P \\times t = [[=P/1000]] \\text{ kW} \\times [[=t/60]] \\text{ h} = [[=P/1000*t/60]]$ kWh.",
+      "hint": "Exprimez la puissance en kilowatts et la durée en heures.",
+      "topic": "Puissance et énergie",
+      "difficulty": 2,
+      "points": 1,
+      "section": "s4",
+      "answer": "P / 1000 * t / 60",
+      "variables": {
+        "P": {
+          "values": [
+            500,
+            1000,
+            1500,
+            2000
+          ]
+        },
+        "t": {
+          "values": [
+            12,
+            15,
+            30,
+            45,
+            60
+          ]
+        }
+      },
+      "tolerancePercent": 2,
+      "unit": "kWh"
+    },
+    {
+      "id": "q13",
+      "type": "mcq",
+      "question": "Quelle est la puissance reçue par une lampe traversée par $0,5$ A sous une tension de $12$ V ?",
+      "explanation": "$P = U \\times I = 12 \\times 0,5 = 6$ W.",
+      "topic": "Puissance et énergie",
+      "difficulty": 2,
+      "points": 1,
+      "section": "s4",
+      "choices": [
+        {
+          "text": "$6$ W",
+          "correct": true
+        },
+        {
+          "text": "$24$ W",
+          "correct": false,
+          "feedback": "C'est $U$ divisé par $I$, qui donne une résistance."
+        },
+        {
+          "text": "$12,5$ W",
+          "correct": false
+        },
+        {
+          "text": "$0,04$ W",
+          "correct": false
+        }
+      ],
+      "multiple": false
+    },
+    {
+      "id": "q14",
+      "type": "text",
+      "question": "Quelle est l'unité de la résistance électrique ?",
+      "explanation": "La résistance s'exprime en ohms, de symbole $\\Omega$.",
+      "topic": "Grandeurs",
+      "difficulty": 1,
+      "points": 1,
+      "section": "s1",
+      "answers": [
+        "ohm",
+        "ohms",
+        "l'ohm",
+        "Ω"
+      ]
+    },
+    {
+      "id": "q15",
+      "type": "cloze",
+      "question": "Complétez le texte.",
+      "topic": "Grandeurs",
+      "difficulty": 1,
+      "points": 1,
+      "section": "s1",
+      "text": "La tension se mesure en {{volts}} avec un {{voltmètre}}, branché en {{dérivation}}. L'intensité se mesure en {{ampères}} avec un {{ampèremètre}}, branché en {{série}}.",
+      "distractors": [
+        "ohms",
+        "wattmètre"
+      ],
+      "mode": "bank"
+    },
+    {
+      "id": "q16",
+      "type": "order",
+      "question": "Remettre dans l'ordre les étapes d'un calcul avec la loi d'Ohm.",
+      "topic": "Loi d'Ohm",
+      "difficulty": 1,
+      "points": 1,
+      "section": "s2",
+      "items": [
+        "Repérer les grandeurs connues",
+        "Convertir dans les unités de base : ampères, volts, ohms",
+        "Choisir la forme adaptée de la formule",
+        "Calculer et écrire le résultat avec son unité"
+      ]
+    },
+    {
+      "id": "q17",
+      "type": "match",
+      "question": "Associer chaque grandeur à son unité.",
+      "topic": "Grandeurs",
+      "difficulty": 1,
+      "points": 1,
+      "section": "s1",
+      "pairs": [
+        {
+          "left": "Tension",
+          "right": "volt (V)"
+        },
+        {
+          "left": "Intensité",
+          "right": "ampère (A)"
+        },
+        {
+          "left": "Résistance",
+          "right": "ohm ($\\Omega$)"
+        },
+        {
+          "left": "Puissance",
+          "right": "watt (W)"
+        },
+        {
+          "left": "Énergie",
+          "right": "joule (J)"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "type": "mcq",
+      "question": "Quelles affirmations sont vraies pour des dipôles branchés en dérivation ?",
+      "explanation": "En dérivation : unicité de la tension et loi des nœuds. Chaque branche fonctionne indépendamment des autres.",
+      "topic": "Circuits",
+      "difficulty": 2,
+      "points": 1,
+      "section": "s3",
+      "choices": [
+        {
+          "text": "Ils ont la même tension à leurs bornes",
+          "correct": true
+        },
+        {
+          "text": "L'intensité principale est la somme des intensités des branches",
+          "correct": true
+        },
+        {
+          "text": "Ils sont forcément traversés par la même intensité",
+          "correct": false,
+          "feedback": "Seulement s'ils sont identiques."
+        },
+        {
+          "text": "Si l'on en débranche un, les autres s'arrêtent",
+          "correct": false,
+          "feedback": "C'est le cas en série, pas en dérivation."
+        }
+      ],
+      "multiple": true
+    },
+    {
+      "id": "q19",
+      "type": "true_false",
+      "question": "Si l'on double la tension aux bornes d'un conducteur ohmique, l'intensité qui le traverse double aussi.",
+      "explanation": "D'après la loi d'Ohm, $I = \\dfrac{U}{R}$ : à résistance constante, l'intensité est proportionnelle à la tension.",
+      "topic": "Loi d'Ohm",
+      "difficulty": 2,
+      "points": 1,
+      "section": "s2",
+      "answer": true
+    },
+    {
+      "id": "q20",
+      "type": "open",
+      "question": "Une multiprise alimente en même temps un radiateur de $2000$ W et une bouilloire de $2200$ W, sous $230$ V. Son fusible est prévu pour $16$ A. Que va-t-il se passer ? Justifier par un calcul.",
+      "topic": "Puissance et énergie",
+      "difficulty": 3,
+      "points": 2,
+      "section": "s4",
+      "modelAnswer": "La puissance totale vaut $2000 + 2200 = 4200$ W.\n\nL'intensité appelée est $I = \\dfrac{P}{U} = \\dfrac{4200}{230} \\approx 18,3$ A.\n\nCette intensité dépasse les $16$ A que le fusible supporte : il fond et ouvre le circuit. Il évite ainsi que les fils de la multiprise ne s'échauffent dangereusement.",
+      "criteria": [
+        "Puissance totale : $4200$ W",
+        "Calcul de l'intensité : $I = P / U$, environ $18,3$ A",
+        "Comparaison avec la limite de $16$ A",
+        "Conclusion : le fusible coupe le circuit pour éviter la surchauffe"
+      ],
+      "keywords": [
+        "puissance",
+        "intensité",
+        "fusible",
+        "surchauffe"
+      ]
+    }
+  ],
+  "exam": {
+    "questions": 10,
+    "duration": 15,
+    "passingScore": 50,
+    "scale": 20
+  },
+  "assets": {
+    "circuit-serie": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 180\" width=\"300\" height=\"180\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"14\"><polyline fill=\"none\" stroke=\"#1b2a2c\" stroke-width=\"2.2\" stroke-linejoin=\"round\" points=\"50,40 250,40 250,140 50,140 50,40\"/><circle cx=\"50\" cy=\"90\" r=\"17\" fill=\"#fff\" stroke=\"#1b2a2c\" stroke-width=\"2.2\"/><text x=\"50\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1b2a2c\">G</text><rect x=\"94\" y=\"29\" width=\"52\" height=\"22\" fill=\"#fff\" stroke=\"#1b2a2c\" stroke-width=\"2.2\"/><text x=\"120\" y=\"21\" text-anchor=\"middle\" fill=\"#1b2a2c\">R<tspan baseline-shift=\"sub\" font-size=\"10\">1</tspan></text><rect x=\"169\" y=\"29\" width=\"52\" height=\"22\" fill=\"#fff\" stroke=\"#1b2a2c\" stroke-width=\"2.2\"/><text x=\"195\" y=\"21\" text-anchor=\"middle\" fill=\"#1b2a2c\">R<tspan baseline-shift=\"sub\" font-size=\"10\">2</tspan></text></svg>",
+    "circuit-derivation": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 190\" width=\"300\" height=\"190\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"14\"><polyline fill=\"none\" stroke=\"#1b2a2c\" stroke-width=\"2.2\" stroke-linejoin=\"round\" points=\"50,40 250,40 250,150 50,150 50,40\"/><polyline fill=\"none\" stroke=\"#1b2a2c\" stroke-width=\"2.2\" stroke-linejoin=\"round\" points=\"160,40 160,150\"/><circle cx=\"50\" cy=\"95\" r=\"17\" fill=\"#fff\" stroke=\"#1b2a2c\" stroke-width=\"2.2\"/><text x=\"50\" y=\"100\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1b2a2c\">G</text><rect x=\"149\" y=\"69\" width=\"22\" height=\"52\" fill=\"#fff\" stroke=\"#1b2a2c\" stroke-width=\"2.2\"/><text x=\"178\" y=\"100\" fill=\"#1b2a2c\">R<tspan baseline-shift=\"sub\" font-size=\"10\">1</tspan></text><rect x=\"239\" y=\"69\" width=\"22\" height=\"52\" fill=\"#fff\" stroke=\"#1b2a2c\" stroke-width=\"2.2\"/><text x=\"268\" y=\"100\" fill=\"#1b2a2c\">R<tspan baseline-shift=\"sub\" font-size=\"10\">2</tspan></text><circle cx=\"160\" cy=\"40\" r=\"4\" fill=\"#1b2a2c\"/><circle cx=\"160\" cy=\"150\" r=\"4\" fill=\"#1b2a2c\"/></svg>",
+    "circuit-simple": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 180\" width=\"300\" height=\"180\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"14\"><polyline fill=\"none\" stroke=\"#1b2a2c\" stroke-width=\"2.2\" stroke-linejoin=\"round\" points=\"50,40 250,40 250,140 50,140 50,40\"/><circle cx=\"50\" cy=\"90\" r=\"17\" fill=\"#fff\" stroke=\"#1b2a2c\" stroke-width=\"2.2\"/><text x=\"50\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1b2a2c\">G</text><rect x=\"129\" y=\"29\" width=\"52\" height=\"22\" fill=\"#fff\" stroke=\"#1b2a2c\" stroke-width=\"2.2\"/><text x=\"155\" y=\"21\" text-anchor=\"middle\" fill=\"#1b2a2c\">R</text></svg>"
+  },
+  "createdAt": 1795880685345,
+  "updatedAt": 1795880685345
+}
