@@ -153,6 +153,9 @@ a { color: var(--acc-ink); text-underline-offset: 2px; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 img, svg { max-width: 100%; }
+/* KaTeX dessine la flèche des vecteurs (\vec), les racines et les accents larges avec des SVG dimensionnés en em :
+   le plafond ci-dessus réduisait la flèche de \vec à une largeur nulle. */
+.katex svg { max-width: none; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--acc-ink); outline-offset: 2px; border-radius: 4px; }
 ::selection { background: var(--acc-soft-2); }
