@@ -200,6 +200,17 @@
       "type": "mcq",
       "question": "Quelle est la dérivée de $f(x) = x^3$ ?",
       "explanation": "On applique $(x^n)' = n x^{n-1}$ avec $n = 3$ : $f'(x) = 3x^2$.",
+      "help": [
+        {
+          "type": "formula",
+          "title": "Dérivée d'une puissance",
+          "content": "$(x^n)' = n\\,x^{n-1}$"
+        },
+        {
+          "type": "example",
+          "content": "Pour $x^5$ : l'exposant $5$ descend devant et baisse de $1$, d'où $5x^4$."
+        }
+      ],
       "topic": "Dérivées usuelles",
       "difficulty": 1,
       "points": 1,
@@ -230,6 +241,17 @@
       "type": "mcq",
       "question": "Parmi ces fonctions, lesquelles ont pour dérivée $2x$ ?",
       "explanation": "Ajouter une constante ne change pas la dérivée, puisque la dérivée d'une constante est nulle. En revanche $(2x^2)' = 4x$ et $(x^2 + x)' = 2x + 1$.",
+      "help": [
+        {
+          "type": "reminder",
+          "title": "Constantes et sommes",
+          "content": "La dérivée d'une constante est nulle : $(k)' = 0$. Et $(u + v)' = u' + v'$."
+        },
+        {
+          "type": "method",
+          "content": "Dérivez chaque proposition, puis comparez le résultat à $2x$."
+        }
+      ],
       "topic": "Dérivées usuelles",
       "difficulty": 2,
       "points": 1,
@@ -263,6 +285,12 @@
       "type": "true_false",
       "question": "La dérivée d'un produit est le produit des dérivées : $(uv)' = u'v'$.",
       "explanation": "La bonne formule est $(uv)' = u'v + uv'$. Contre-exemple : avec $u(x) = v(x) = x$, on a $(x^2)' = 2x$, alors que $u'v' = 1$.",
+      "help": [
+        {
+          "type": "method",
+          "content": "Pour juger une formule générale, testez-la sur un cas simple dont vous connaissez la dérivée, par exemple $u(x) = v(x) = x$."
+        }
+      ],
       "topic": "Opérations",
       "difficulty": 1,
       "points": 1,
@@ -286,6 +314,21 @@
       "question": "Soit $f(x) = 3x^2 - 4x + 1$. Calculer $f'(2)$.",
       "explanation": "$f'(x) = 6x - 4$, donc $f'(2) = 6 \\times 2 - 4 = 8$.",
       "hint": "Commencez par l'expression de $f'(x)$.",
+      "help": [
+        {
+          "type": "formula",
+          "title": "Dérivées usuelles",
+          "content": "$(x^2)' = 2x$, $\\quad (x)' = 1$, $\\quad (k)' = 0$, $\\quad (k\\,u)' = k\\,u'$"
+        },
+        {
+          "type": "method",
+          "content": "1. Dérivez terme à terme.\n2. Remplacez $x$ par la valeur demandée dans $f'(x)$."
+        },
+        {
+          "type": "warning",
+          "content": "On demande $f'(2)$, pas $f(2)$ : remplacez $x$ dans l'expression de la dérivée."
+        }
+      ],
       "topic": "Dérivées usuelles",
       "difficulty": 1,
       "points": 1,
@@ -297,6 +340,18 @@
       "type": "numeric",
       "question": "Soit $f(x) = [[a]]x^2 + [[b]]x$. Calculer $f'([[c]])$.",
       "explanation": "$f'(x) = [[=2*a]]x + [[b]]$, donc $f'([[c]]) = [[=2*a]] \\times [[c]] + [[b]] = [[=2*a*c+b]]$.",
+      "help": [
+        {
+          "type": "formula",
+          "title": "Dérivées usuelles",
+          "content": "$(x^2)' = 2x$, $\\quad (x)' = 1$, $\\quad (k\\,u)' = k\\,u'$"
+        },
+        {
+          "type": "example",
+          "title": "Avec d'autres valeurs",
+          "content": "Pour $f(x) = 7x^2 + 3x$ : $f'(x) = 14x + 3$, donc $f'(2) = 14 \\times 2 + 3 = 31$."
+        }
+      ],
       "topic": "Dérivées usuelles",
       "difficulty": 2,
       "points": 1,
@@ -329,6 +384,22 @@
         "alt": "Une courbe C et sa tangente T au point A(1 ; 1), qui passe aussi par B(2 ; 3)"
       },
       "explanation": "$f'(1)$ est le coefficient directeur de la tangente en $A$. Entre $A(1 ; 1)$ et $B(2 ; 3)$ : $\\dfrac{3 - 1}{2 - 1} = 2$.",
+      "help": [
+        {
+          "type": "reminder",
+          "title": "Nombre dérivé et tangente",
+          "content": "$f'(a)$ est le coefficient directeur de la tangente à la courbe au point d'abscisse $a$."
+        },
+        {
+          "type": "formula",
+          "title": "Coefficient directeur",
+          "content": "Pour une droite qui passe par $A(x_A ; y_A)$ et $B(x_B ; y_B)$ : $m = \\dfrac{y_B - y_A}{x_B - x_A}$"
+        },
+        {
+          "type": "warning",
+          "content": "L'ordonnée $f(1)$ du point $A$ n'est pas le nombre dérivé."
+        }
+      ],
       "topic": "Tangente",
       "difficulty": 2,
       "points": 1,
@@ -360,6 +431,16 @@
       "type": "numeric",
       "question": "Quel est le coefficient directeur de la tangente à la courbe de $f(x) = x^3$ au point d'abscisse $-1$ ?",
       "explanation": "$f'(x) = 3x^2$, donc $f'(-1) = 3 \\times (-1)^2 = 3$.",
+      "help": [
+        {
+          "type": "reminder",
+          "content": "Le coefficient directeur de la tangente au point d'abscisse $a$ est $f'(a)$."
+        },
+        {
+          "type": "warning",
+          "content": "Un carré est toujours positif : $(-2)^2 = 4$, alors que $-2^2 = -4$."
+        }
+      ],
       "topic": "Tangente",
       "difficulty": 2,
       "points": 1,
@@ -371,6 +452,22 @@
       "type": "mcq",
       "question": "Quelle est l'équation de la tangente à la courbe de $f(x) = x^2$ au point d'abscisse $1$ ?",
       "explanation": "$f(1) = 1$ et $f'(1) = 2$. Donc $y = f'(1)(x - 1) + f(1) = 2(x - 1) + 1 = 2x - 1$.",
+      "help": [
+        {
+          "type": "formula",
+          "title": "Équation de la tangente",
+          "content": "$y = f'(a)(x - a) + f(a)$"
+        },
+        {
+          "type": "method",
+          "content": "1. Calculez $f(a)$.\n2. Calculez $f'(x)$, puis $f'(a)$.\n3. Remplacez dans la formule, puis développez."
+        },
+        {
+          "type": "example",
+          "title": "Avec d'autres valeurs",
+          "content": "Pour $f(x) = x^2$ en $a = 3$ : $f(3) = 9$ et $f'(3) = 6$, d'où $y = 6(x - 3) + 9 = 6x - 9$."
+        }
+      ],
       "topic": "Tangente",
       "difficulty": 2,
       "points": 1,
@@ -400,6 +497,21 @@
       "type": "mcq",
       "question": "Soit $f(x) = (2x + 1)(x - 3)$. Quelle est l'expression de $f'(x)$ ?",
       "explanation": "Avec $u = 2x + 1$ et $v = x - 3$ : $f'(x) = u'v + uv' = 2(x - 3) + (2x + 1) = 4x - 5$.",
+      "help": [
+        {
+          "type": "formula",
+          "title": "Dérivée d'un produit",
+          "content": "$(uv)' = u'v + uv'$"
+        },
+        {
+          "type": "method",
+          "content": "1. Posez $u(x) = 2x + 1$ et $v(x) = x - 3$.\n2. Calculez $u'(x)$ et $v'(x)$.\n3. Remplacez dans $u'v + uv'$, puis réduisez."
+        },
+        {
+          "type": "warning",
+          "content": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)' \\neq u'v'$."
+        }
+      ],
       "topic": "Opérations",
       "difficulty": 2,
       "points": 1,
@@ -430,6 +542,17 @@
       "type": "mcq",
       "question": "Soit $f(x) = \\dfrac{x + 1}{x - 1}$ pour $x \\neq 1$. Quelle est l'expression de $f'(x)$ ?",
       "explanation": "$f'(x) = \\dfrac{u'v - uv'}{v^2} = \\dfrac{(x - 1) - (x + 1)}{(x - 1)^2} = \\dfrac{-2}{(x - 1)^2}$.",
+      "help": [
+        {
+          "type": "formula",
+          "title": "Dérivée d'un quotient",
+          "content": "$\\left(\\dfrac{u}{v}\\right)' = \\dfrac{u'v - uv'}{v^2}$"
+        },
+        {
+          "type": "warning",
+          "content": "L'ordre compte au numérateur : $u'v - uv'$, et non $uv' - u'v$."
+        }
+      ],
       "topic": "Opérations",
       "difficulty": 3,
       "points": 1,
@@ -551,6 +674,18 @@
       "type": "numeric",
       "question": "La fonction $f(x) = x^2 - 6x + 5$ admet un minimum. Pour quelle valeur de $x$ est-il atteint ?",
       "explanation": "$f'(x) = 2x - 6$ s'annule en $x = 3$, en passant du négatif au positif : $f$ admet un minimum en $3$, qui vaut $f(3) = -4$.",
+      "help": [
+        {
+          "type": "method",
+          "title": "Trouver un extremum",
+          "content": "1. Calculez $f'(x)$.\n2. Résolvez $f'(x) = 0$.\n3. Vérifiez que $f'$ change de signe : du négatif au positif pour un minimum."
+        },
+        {
+          "type": "example",
+          "title": "Avec d'autres valeurs",
+          "content": "Pour $g(x) = x^2 - 4x$ : $g'(x) = 2x - 4$ s'annule en $x = 2$, où $g$ atteint son minimum $g(2) = -4$."
+        }
+      ],
       "topic": "Variations",
       "difficulty": 3,
       "points": 1,
@@ -562,6 +697,12 @@
       "type": "true_false",
       "question": "Si $f'(a) = 0$, alors $f$ admet forcément un extremum local en $a$.",
       "explanation": "Il faut en plus que $f'$ change de signe en $a$. Pour $f(x) = x^3$, $f'(0) = 0$ mais $f$ est croissante sur $\\mathbb{R}$ : pas d'extremum.",
+      "help": [
+        {
+          "type": "method",
+          "content": "Pour réfuter une affirmation générale, un seul contre-exemple suffit : essayez les fonctions de référence ($x^2$, $x^3$…) en $0$."
+        }
+      ],
       "topic": "Variations",
       "difficulty": 2,
       "points": 1,
@@ -572,6 +713,22 @@
       "id": "q19",
       "type": "open",
       "question": "Étudier les variations de la fonction $f$ définie sur $\\mathbb{R}$ par $f(x) = x^3 - 3x$, et préciser ses extremums locaux.",
+      "help": [
+        {
+          "type": "method",
+          "title": "Étude des variations",
+          "content": "1. Calculez $f'(x)$ et factorisez-la.\n2. Cherchez où elle s'annule.\n3. Dressez le tableau de signes de $f'(x)$.\n4. Déduisez-en les variations et les extremums."
+        },
+        {
+          "type": "reminder",
+          "title": "Signe d'un trinôme",
+          "content": "$ax^2 + bx + c$ est du signe de $a$ à l'extérieur de ses racines, et du signe contraire entre elles."
+        },
+        {
+          "type": "tip",
+          "content": "$3x^2 - 3 = 3(x^2 - 1)$, et $a^2 - b^2 = (a - b)(a + b)$."
+        }
+      ],
       "topic": "Variations",
       "difficulty": 3,
       "points": 2,
@@ -592,6 +749,76 @@
         "maximum",
         "minimum"
       ]
+    },
+    {
+      "id": "q20",
+      "type": "multi",
+      "question": "Soit la fonction $f$ définie sur $\\mathbb{R}$ par $f(x) = x^2 - [[b]]x + [[c]]$.",
+      "explanation": "La dérivée $f'(x) = 2x - [[b]]$ est négative avant $[[=b/2]]$ et positive après : $f$ décroît, puis croît, avec un minimum en $[[=b/2]]$.",
+      "hint": "Commencez par calculer $f'(x)$.",
+      "help": [
+        {
+          "type": "formula",
+          "title": "Dérivées usuelles",
+          "content": "$(x^2)' = 2x$, $\\quad (kx)' = k$, $\\quad (c)' = 0$"
+        },
+        {
+          "type": "method",
+          "content": "1. Calculez $f'(x)$, puis $f'(0)$.\n2. Résolvez $f'(x) = 0$.\n3. Le minimum est la valeur de $f$ en ce point.\n4. Après ce point, regardez le signe de $f'(x)$."
+        },
+        {
+          "type": "example",
+          "title": "Avec d'autres valeurs",
+          "content": "Pour $g(x) = x^2 - 10x + 30$ : $g'(x) = 2x - 10$ s'annule en $5$, et le minimum vaut $g(5) = 25 - 50 + 30 = 5$."
+        }
+      ],
+      "topic": "Variations",
+      "difficulty": 2,
+      "points": 2,
+      "section": "s4",
+      "parts": [
+        {
+          "label": "Nombre dérivé $f'(0)$",
+          "kind": "numeric",
+          "answer": "-b",
+          "explanation": "$f'(x) = 2x - [[b]]$, donc $f'(0) = [[=-b]]$."
+        },
+        {
+          "label": "Valeur de $x$ où $f'$ s'annule",
+          "kind": "numeric",
+          "answer": "b / 2",
+          "explanation": "$2x - [[b]] = 0$ pour $x = [[=b/2]]$."
+        },
+        {
+          "label": "Minimum de $f$",
+          "kind": "numeric",
+          "answer": "c - b * b / 4",
+          "explanation": "C'est $f([[=b/2]]) = [[=c-b*b/4]]$."
+        },
+        {
+          "label": "Sens de variation de $f$ après cette valeur",
+          "kind": "text",
+          "answers": [
+            "croissante",
+            "strictement croissante"
+          ]
+        }
+      ],
+      "variables": {
+        "b": {
+          "values": [
+            2,
+            4,
+            6,
+            8
+          ]
+        },
+        "c": {
+          "min": 1,
+          "max": 9,
+          "step": 1
+        }
+      }
     }
   ],
   "exam": {
