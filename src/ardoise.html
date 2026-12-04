@@ -291,6 +291,8 @@ select.field { appearance: none; padding-right: 30px; background-image: linear-g
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
 .seg-compact { flex-wrap: nowrap; }
 .seg-compact button { padding: 6px 9px; }
+/* deux choix courts à côté d'un texte long : le sélecteur garde sa largeur au lieu d'empiler ses boutons */
+.seg-keep { flex: none; flex-wrap: nowrap; }
 
 /* ---------- étiquettes, jauges ---------- */
 .chip {
@@ -649,6 +651,9 @@ table.data tr:last-child td { border-bottom: 0; }
 .ignored-box > p { margin: 2px 2px 8px; }
 .card-mark { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .flash-aside { display: flex; flex-wrap: wrap; gap: 8px; }
+/* réglage « Saisie au clavier », au-dessus des boutons de séance : la case, puis ce qu'elle change */
+.memo-option { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; min-width: 0; }
+.memo-option > .check-chip { flex: none; }
 .exo-state { width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--line); color: var(--ink-3); }
 .exo-ok { background: var(--good-soft); border-color: var(--good-line); color: var(--good); }
 .exo-retry { background: var(--bad-soft); border-color: var(--bad-line); color: var(--bad); }
@@ -4710,7 +4715,8 @@ details.explain > .md { margin-top: 8px; }
   const U = A.util, S = A.schema;
   const St = (A.store = {});
 
-  const DEFAULTS = { theme: 'auto', goal: 20, newCards: 5, reviewMax: 25, practiceSize: 10, name: '', seeded: false, textSize: 'm' };
+  // typing : pendant la mémorisation, faire écrire la réponse des cartes qui s'y prêtent (false : elles se retournent)
+  const DEFAULTS = { theme: 'auto', goal: 20, newCards: 5, reviewMax: 25, practiceSize: 10, typing: true, name: '', seeded: false, textSize: 'm' };
   const state = (A.state = {
     ready: false,
     mode: 'local',          // 'local' | 'cloud' | 'online'
@@ -6074,14 +6080,15 @@ details.explain > .md { margin-top: 8px; }
   function canReverse(card) {
     return card.reversible !== false && A.md.plain(card.back).length <= 140 && !card.image;
   }
-  /** Choisit la forme concrète d'un test : 'mcq' | 'mcq-rev' | 'type' | 'flip'. */
-  function resolve(want, card, mod, rnd) {
+  /** Choisit la forme concrète d'un test : 'mcq' | 'mcq-rev' | 'type' (réponse à écrire) | 'flip' (carte à retourner,
+      l'élève dit lui-même s'il savait). typing à false : jamais de saisie, les cartes à écrire se retournent. */
+  function resolve(want, card, mod, rnd, typing) {
     if (want === 'mcq' || want === 'mcq-rev') {
       const rev = want === 'mcq-rev' && canReverse(card);
       const ch = R.choices(card, mod, rev, rnd);
       if (ch) return { kind: rev ? 'mcq-rev' : 'mcq', choices: ch };
     }
-    return { kind: R.typable(card) ? 'type' : 'flip' };
+    return { kind: typing !== false && R.typable(card) ? 'type' : 'flip' };
   }
 
   const LEARN_STEPS = ['present', 'mcq', 'mcq-rev', 'recall', 'recall'];
@@ -6091,12 +6098,14 @@ details.explain > .md { margin-top: 8px; }
    * mode : 'learn' (nouvelles cartes), 'review' (cartes dues), 'cram' (toutes les cartes apprises), 'hard' (cartes difficiles)
    * o.only : Set d'identifiants, pour limiter la séance à une sélection (thèmes, états) ;
    * o.marked : en révision libre, reprendre aussi les cartes « déjà connues ». Les cartes ignorées ne sont jamais prises.
+   * o.typing : false pour ne jamais demander de réponse à écrire (réglage « Saisie au clavier » de l'élève).
    */
   R.Session = class {
     constructor(mod, prog, o = {}) {
       this.mod = mod;
       this.prog = prog;
       this.mode = o.mode || 'review';
+      this.typing = o.typing !== false;
       this.rnd = o.rnd || Math.random;
       this.clock = o.clock || (() => Date.now());
       this.tick = 0;
@@ -6140,12 +6149,12 @@ details.explain > .md { margin-top: 8px; }
       if (this.mode === 'learn') {
         const want = LEARN_STEPS[it.stage];
         if (want === 'present') step = { kind: 'present' };
-        else step = resolve(want === 'recall' ? 'recall' : want, it.card, this.mod, this.rnd);
+        else step = resolve(want, it.card, this.mod, this.rnd, this.typing);
       } else {
         const lvl = ((this.prog.cards || {})[it.card.id] || {}).lvl || 1;
         const r = this.rnd();
         const want = it.retry ? 'mcq' : lvl <= 2 ? (r < 0.5 ? 'mcq' : 'recall') : r < 0.2 ? 'mcq-rev' : 'recall';
-        step = resolve(want, it.card, this.mod, this.rnd);
+        step = resolve(want, it.card, this.mod, this.rnd, this.typing);
       }
       step.item = it;
       step.card = it.card;
@@ -6200,6 +6209,15 @@ details.explain > .md { margin-top: 8px; }
       if (correct) it.done = true;
       else { it.retry = true; it.at = this.tick + 3; }
       return res;
+    }
+    /** Rétablit ou coupe la saisie au clavier pour la suite de la séance (réglage changé en cours de route).
+        Coupée, la question à écrire en cours devient une carte à retourner si elle attend encore sa réponse
+        (pending) : la méthode renvoie alors true, et l'écran est à réafficher. */
+    setTyping(on, pending = true) {
+      this.typing = !!on;
+      const step = this.step;
+      if (!this.typing && pending && step && step.kind === 'type') { step.kind = 'flip'; return true; }
+      return false;
     }
     /** Met de côté la carte de l'étape courante (« déjà connue » ou « ignorée ») : elle quitte la séance sans être notée. */
     setAside(mark) {
@@ -7447,6 +7465,16 @@ details.explain > .md { margin-top: 8px; }
     return el;
   };
 
+  /** Une case à cocher seule, en pastille comme celles de UI.checks. onchange(cochée) ; l'élément renvoyé a set(cochée). */
+  UI.check = function (label, checked, onchange) {
+    const box = h('input', { type: 'checkbox' });
+    const el = h('label.check-chip', box, h('span.check-chip-text', label));
+    el.set = (on) => { box.checked = !!on; el.classList.toggle('is-on', box.checked); };
+    box.addEventListener('change', () => { el.set(box.checked); onchange(box.checked); });
+    el.set(checked);
+    return el;
+  };
+
   /* ---------- fenêtres ---------- */
   const root = () => document.getElementById('layers');
   let openModals = 0;
@@ -8188,6 +8216,9 @@ details.explain > .md { margin-top: 8px; }
         else if (st === 'installed') install.appendChild(h('p.form-hint', 'Ardoise est installée comme application sur cet ordinateur.'));
       }).catch(() => {});
     }
+    // même réglage que la case « Saisie au clavier » de l'onglet Mémoriser et que le menu d'une séance
+    const typingSeg = UI.seg([['on', 'Oui'], ['off', 'Non']], s.typing !== false ? 'on' : 'off', (v) => set('typing', v === 'on'), 'Saisie au clavier');
+    typingSeg.classList.add('seg-keep');
     return h('div.page.page-narrow',
       h('header.page-head', h('div', h('h1', 'Réglages'))),
       A.online.active && A.social ? A.social.accountCard() : null,
@@ -8203,6 +8234,9 @@ details.explain > .md { margin-top: 8px; }
           numField('Nouvelles cartes par séance', 'newCards', 1, 20, 'Cinq est un bon rythme.'),
           numField('Cartes par révision', 'reviewMax', 5, 100),
           numField('Questions par entraînement', 'practiceSize', 3, 50))),
+      h('section.card.stack',
+        h('h2', 'Mémorisation'),
+        h('div.switch-row', h('div', h('div.form-label', 'Saisie au clavier'), h('div.form-hint', 'Écrire la réponse des cartes qui s\'y prêtent. Sur « Non », vous retournez la carte et dites vous-même si vous saviez.')), typingSeg)),
       h('section.card.stack',
         h('h2', 'Données'),
         UI.notice(storageText, state.mode === 'local' && state.storage === 'memory' ? 'warn' : null, state.mode === 'local' ? 'device' : 'cloud'),
@@ -8461,6 +8495,13 @@ details.explain > .md { margin-top: 8px; }
     ]);
     const head = h('div'), actions = h('div.row'), info = h('p.muted.small'), chart = h('div'), list = h('div.card-groups'), listTitle = h('h2');
     const launch = (mode, o) => A.session.memorize(mod, mode, o);
+    /* Saisie au clavier : un réglage général (le même que dans Réglages et dans le menu d'une séance), proposé là où
+       les séances se lancent. Il n'apparaît que si des cartes du module se prêtent à la saisie. */
+    const typingNote = h('span.small.muted');
+    const sayTyping = () => { typingNote.textContent = 'Dans tous les modules : ' + (set.typing !== false ? 'certaines réponses sont à écrire.' : 'rien à écrire, vous retournez la carte et dites si vous saviez.'); };
+    const typingRow = all.some((card) => R.typable(card))
+      ? h('div.memo-option', UI.check('Saisie au clavier', set.typing !== false, (on) => { set.typing = on; St.saveSettings(); sayTyping(); }), typingNote) : null;
+    sayTyping();
 
     function cardRow(card) {
       const s = prog.cards[card.id], status = R.status(s);
@@ -8553,7 +8594,7 @@ details.explain > .md { margin-top: 8px; }
       }
     }
     paint();
-    return h('div.stack-lg', h('section.card.memo-hero', head, box.el, info, actions, chart),
+    return h('div.stack-lg', h('section.card.memo-hero', head, box.el, info, typingRow, actions, chart),
       h('section.section', h('div.section-head', listTitle, h('span.small.muted', 'Ouvrez une carte pour la marquer « déjà connue » ou l\'ignorer.')), list));
   }
   function cardDetails(mod, card, mdo) {
@@ -8907,7 +8948,7 @@ details.explain > .md { margin-top: 8px; }
       Sans option, la séance porte sur tout le module (accueil, suite d'une séance). */
   Ses.memorize = function (mod, mode, o = {}) {
     const prog = St.prog(mod.id), set = state.settings, mdo = Q.mdOpts(mod);
-    const s = new R.Session(mod, prog, { mode, count: mode === 'learn' ? set.newCards : set.reviewMax, only: o.only, marked: o.marked });
+    const s = new R.Session(mod, prog, { mode, count: mode === 'learn' ? set.newCards : set.reviewMax, only: o.only, marked: o.marked, typing: set.typing !== false });
     if (!s.size) { UI.toast(mode === 'learn' ? 'Toutes les cartes ont déjà été vues.' : 'Aucune carte à réviser pour l\'instant.'); return; }
     const ov = overlay(mod, MEMO_TITLES[mode]);
     let t0 = 0;
@@ -8920,10 +8961,23 @@ details.explain > .md { margin-top: 8px; }
       UI.toast(mark === 'known' ? 'Carte marquée « déjà connue ».' : 'Carte ignorée.', { action: { label: 'Annuler', fn: () => { R.setMark(St.prog(mod.id), card.id, null); St.saveProg(mod.id); UI.toast('Carte remise à apprendre : elle reviendra dans une prochaine séance.'); } } });
       next();
     }
-    const aside = UI.iconBtn('more', 'Mettre cette carte de côté', (e) => UI.menu(e.currentTarget, [
+    /* Saisie au clavier : réglage général (Réglages, onglet Mémoriser), que l'on change ici sans quitter la séance.
+       Coupée, la question à écrire affichée devient une carte à retourner, sauf si elle vient d'être corrigée. */
+    function setTyping(on) {
+      set.typing = on;
+      St.saveSettings();
+      const step = s.step;
+      if (s.setTyping(on, !(step && step.answered))) show();
+      UI.toast(on ? 'Saisie au clavier rétablie pour les prochaines cartes.' : 'Plus de saisie au clavier : vous retournez les cartes.');
+    }
+    const canType = s.items.some((it) => R.typable(it.card)); // sinon le réglage ne changerait rien à cette séance
+    const aside = UI.iconBtn('more', 'Options de la séance', (e) => UI.menu(e.currentTarget, [
       { title: 'Cette carte' },
       { label: 'Je la connais déjà', icon: 'check', onclick: () => setAside('known') },
       { label: 'L\'ignorer', icon: 'x', onclick: () => setAside('ignored') },
+      canType ? 'sep' : null,
+      canType ? { title: 'Saisie au clavier' } : null,
+      canType ? { label: s.typing ? 'Ne plus écrire les réponses' : 'Écrire de nouveau les réponses', icon: 'keyboard', onclick: () => setTyping(!s.typing) } : null,
     ]));
     ov.toolbar.appendChild(aside);
     const face = (text, cls) => h('div.' + cls + '.md', { html: A.md.auto(text, mdo) });
@@ -9003,6 +9057,7 @@ details.explain > .md { margin-top: 8px; }
         const r = giveUp ? { ok: false } : R.checkTyped(c, input.value);
         if (r.empty) { input.focus(); return; }
         done = true;
+        step.answered = true; // la correction est affichée : couper la saisie ne change plus cette question
         input.readOnly = true;
         input.classList.add(r.ok ? 'is-correct' : 'is-wrong');
         ok.disabled = true; skip.disabled = true;
